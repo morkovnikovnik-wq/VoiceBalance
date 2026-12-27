@@ -1,0 +1,53 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+    maven { url = 'https://maven.maxhenkel.de/repository/public' }
+    maven { url = 'https://api.modrinth.com/maven' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    compileOnly files('libs/voicewheel-base-0.0.5.jar')
+    implementation 'de.maxhenkel.voicechat:voicechat-api:2.6.27'
+    implementation 'maven.modrinth:1eAoo2KR:GAdyZJj9' // YACL 3.9.12 for Minecraft 26.3
+    compileOnly 'maven.modrinth:mOgUt4GM:YGfRZrvk' // Mod Menu 22.0.0-rc.3 API
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(25) }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from(zipTree('libs/voicewheel-base-0.0.5.jar')) {
+        exclude 'ru/don4ara/voicewheel/mixin/MouseMixin.class'
+        exclude 'ru/don4ara/voicewheel/VoiceWheelFabric.class'
+        exclude 'ru/don4ara/voicewheel/VoiceWheel.class'
+        exclude 'fabric.mod.json'
+        exclude 'voicewheel.mixins.json'
+        exclude 'META-INF/MANIFEST.MF'
+    }
+    from('src/main/resources')
+}

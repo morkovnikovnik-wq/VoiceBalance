@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "voicewheel",
+  "version": "${version}",
+  "name": "VoiceBalance",
+  "description": "Per-player voice volume control and automatic voice leveling for Simple Voice Chat.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "ru.don4ara.voicewheel.VoiceWheelFabric"
+    ],
+    "modmenu": [
+      "ru.don4ara.voicewheel.VoiceWheelModMenu"
+    ],
+    "voicechat": [
+      "ru.don4ara.voicewheel.VoiceWheelVoicechatPlugin"
+    ]
+  },
+  "mixins": [
+    "voicewheel.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.170.0+26.3",
+    "voicechat": ">=2.6.27",
+    "yet_another_config_lib_v3": ">=3.9.12",
+    "voicechat_api": ">=2.6.27"
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "icon": "assets/voicewheel/icon.png"
+}
